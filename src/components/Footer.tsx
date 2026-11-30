@@ -38,43 +38,31 @@ export function Footer() {
   return (
     <footer className="w-full" style={{ backgroundColor: '#103569', padding: '50px 0', color: '#fff' }}>
       <div className="mx-auto" style={{ width: '90%', maxWidth: 1300 }}>
-        <div className="flex justify-between items-start flex-wrap gap-12 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-8">
 
           {/* Sobre */}
-          <div className="flex flex-col min-w-[150px]">
+          <div className="flex flex-col">
             <h3 className="font-semibold uppercase mb-4" style={{ fontSize: '1.15rem' }}>Sobre</h3>
             <FooterLink href="/quem-somos">Quem Somos</FooterLink>
             <FooterLink href="/missao">Missão</FooterLink>
           </div>
 
           {/* Legal */}
-          <div className="flex flex-col min-w-[160px]">
+          <div className="flex flex-col">
             <h3 className="font-semibold uppercase mb-4" style={{ fontSize: '1.15rem' }}>Legal</h3>
             <FooterLink href="/termos-de-uso">Termos de Uso</FooterLink>
             <FooterLink href="/politica-de-privacidade">Privacidade (LGPD)</FooterLink>
           </div>
 
           {/* Contato */}
-          <div className="flex flex-col min-w-[200px]">
+          <div className="flex flex-col">
             <h3 className="font-semibold uppercase mb-4" style={{ fontSize: '1.15rem' }}>Contato</h3>
             <FooterLink href={`mailto:${CONTROLLER.contactEmail}`}>📧 {CONTROLLER.contactEmail}</FooterLink>
             <FooterLink href="#">Atendimento</FooterLink>
           </div>
 
-          {/* Pagamento */}
-          <div className="flex flex-col min-w-[150px]">
-            <h3 className="font-semibold uppercase mb-4" style={{ fontSize: '1.15rem' }}>Pagamento</h3>
-            <div className="flex items-center gap-4">
-              {['mastercard', 'visa', 'pix'].map((icon) => (
-                <div key={icon} className="relative" style={{ width: 42, height: 42 }}>
-                  <Image src={`/imgs/icons/${icon}.png`} alt={icon} fill className="object-contain" />
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* Siga-nos */}
-          <div className="flex flex-col min-w-[120px]">
+          <div className="flex flex-col">
             <h3 className="font-semibold uppercase mb-4" style={{ fontSize: '1.15rem' }}>Siga-nos</h3>
             <div className="flex items-center gap-4">
               {[{ name: 'instagram', label: 'Instagram' }, { name: 'linkedin', label: 'LinkedIn' }].map(({ name, label }) => (
@@ -88,34 +76,6 @@ export function Footer() {
                   onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}
                 >
                   <Image src={`/imgs/icons/${name}.png`} alt={label} fill className="object-contain" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Baixar App */}
-          <div className="flex flex-col min-w-[180px]">
-            <h3 className="font-semibold uppercase mb-4" style={{ fontSize: '1.15rem' }}>Baixar App</h3>
-            <div className="flex flex-col gap-3 items-start">
-              {[
-                { src: '/imgs/icons/googleplay.png', alt: 'Google Play', w: 564, h: 168 },
-                { src: '/imgs/icons/apple.png', alt: 'App Store', w: 1201, h: 356 },
-              ].map(({ src, alt, w, h }) => (
-                <a
-                  key={alt}
-                  href="#"
-                  style={{ transition: 'transform 0.2s ease', display: 'block', width: 155 }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1.05)'; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}
-                >
-                  <Image
-                    src={src}
-                    alt={alt}
-                    width={w}
-                    height={h}
-                    unoptimized
-                    style={{ width: '100%', height: 'auto', display: 'block' }}
-                  />
                 </a>
               ))}
             </div>

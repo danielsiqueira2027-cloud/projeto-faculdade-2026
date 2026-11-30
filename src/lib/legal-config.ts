@@ -12,7 +12,7 @@ export const CONTROLLER = {
   projectName: 'ClickServiço',
   institution: '[PREENCHER: nome da instituição de ensino]',
   team: 'Estudantes de Engenharia de Computação (equipe do projeto ClickServiço)',
-  contactEmail: '[PREENCHER: e-mail de contato]',
+  contactEmail: 'contato@clickservico.com.br',
   privacyEmail: '[PREENCHER: e-mail de privacidade]',
   dpoName: 'Equipe do projeto ClickServiço',
   forum: "Santa Bárbara d'Oeste - SP (sugestão)",
