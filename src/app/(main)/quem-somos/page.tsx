@@ -11,32 +11,32 @@ const membros = [
   {
     foto: '/imgs/who/daniel.jpeg',
     nome: 'Daniel Siqueira',
-    idade: '28 anos',
-    bio: 'Estou no 9º semestre de Engenharia de Computação, atualmente trabalho com suporte técnico em ERP e banco de dados SQL. Busco experiência em programação em Java e outras linguagens. No tempo livre gosto de jogos eletrônicos, fazer lives e jogar tênis.',
+    idade: '29 anos',
+    bio: 'Estou no 10º semestre de Engenharia de Computação, atualmente trabalho com suporte técnico em ERP e banco de dados SQL. Busco experiência em programação em Java e outras linguagens. No tempo livre gosto de jogos eletrônicos, fazer lives e jogar tênis.',
   },
   {
     foto: '/imgs/who/lucas.jpg',
     nome: 'Lucas Antonio',
     idade: '22 anos',
-    bio: 'Estou no 9º semestre de Engenharia de Computação e também me dedico às Artes Cênicas. Sou formado em Mecânica de Usinagem, tenho interesse em redes e dados e experiência com suporte técnico. Gosto de trabalhar em equipe, assistir séries e animes.',
+    bio: 'Estou no 10º semestre de Engenharia de Computação e também me dedico às Artes Cênicas. Sou formado em Mecânica de Usinagem, tenho interesse em redes e dados e experiência com suporte técnico. Gosto de trabalhar em equipe, assistir séries e animes.',
   },
   {
     foto: '/imgs/who/pedro.jpeg',
     nome: 'Pedro Lima',
     idade: '22 anos',
-    bio: 'Estou cursando o 9° semestre. Trabalho com implementações SAP e possuo conhecimentos em desenvolvimento Web com JavaScript e Node.js. Sou organizado, tenho experiência em trabalho em grupo e gosto de praticar esportes.',
+    bio: 'Estou cursando o 10º semestre. Trabalho com implementações SAP e possuo conhecimentos em desenvolvimento Web com JavaScript e Node.js. Sou organizado, tenho experiência em trabalho em grupo e gosto de praticar esportes.',
   },
   {
     foto: '/imgs/who/caputi.jpg',
     nome: 'Pedro Caputi',
-    idade: '21 anos',
-    bio: 'Tenho formação técnica em Desenvolvimento de Sistemas e curso o 9° semestre de Engenharia da Computação. Sou proativo, objetivo e focado.',
+    idade: '22 anos',
+    bio: 'Tenho formação técnica em Desenvolvimento de Sistemas e curso o 10º semestre de Engenharia da Computação. Sou proativo, objetivo e focado.',
   },
   {
     foto: '/imgs/who/vinicius.jpeg',
     nome: 'Vinicius Mateus',
     idade: '22 anos',
-    bio: 'Estou no 9º semestre de Engenharia de Computação. Tenho interesse em programação e estou fazendo curso de Python e MySQL. Tenho facilidade em trabalho em equipe e gosto de videogames e séries.',
+    bio: 'Estou no 10º semestre de Engenharia de Computação. Tenho interesse em programação e estou fazendo curso de Python e MySQL. Tenho facilidade em trabalho em equipe e gosto de videogames e séries.',
   },
 ];
 
