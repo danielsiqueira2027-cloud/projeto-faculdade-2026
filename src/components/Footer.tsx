@@ -58,7 +58,7 @@ export function Footer() {
           <div className="flex flex-col">
             <h3 className="font-semibold uppercase mb-4" style={{ fontSize: '1.15rem' }}>Contato</h3>
             <FooterLink href={`mailto:${CONTROLLER.contactEmail}`}>📧 {CONTROLLER.contactEmail}</FooterLink>
-            <FooterLink href="#">Atendimento</FooterLink>
+            <FooterLink href="/suporte">Atendimento</FooterLink>
           </div>
 
           {/* Siga-nos */}
