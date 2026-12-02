@@ -9,6 +9,7 @@ import { searchProfessionals } from '@/app/actions/professionals';
 import { getCurrentUserAction } from '@/app/actions/auth';
 import { getIbgeMunicipios } from '@/app/actions/ibge';
 import { ESTADOS_BRASIL, type IbgeEstado, type IbgeMunicipio } from '@/lib/ibge';
+import { isDemoPremiumProfessional } from '@/lib/premium-demo';
 import { Professional } from '@/types/professional';
 
 interface SearchResultsProps {
@@ -186,6 +187,10 @@ export function SearchResults({ estadosIniciais }: SearchResultsProps) {
     const list = [...dbResults];
 
     list.sort((a, b) => {
+      const aPremium = isDemoPremiumProfessional(a.id) ? 0 : 1;
+      const bPremium = isDemoPremiumProfessional(b.id) ? 0 : 1;
+      if (aPremium !== bPremium) return aPremium - bPremium;
+
       if (sortBy === 'distance') return a.distance - b.distance;
       if (sortBy === 'rating')   return b.rating   - a.rating;
       if (sortBy === 'name')     return a.name.localeCompare(b.name);

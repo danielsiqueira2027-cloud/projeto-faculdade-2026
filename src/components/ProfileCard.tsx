@@ -9,6 +9,8 @@ import { Star, MapPin, Briefcase, Award, CheckCircle2, LogIn } from 'lucide-reac
 import { Button } from '@/components/ui/button';
 import { ProfessionalAvatar } from '@/components/ProfessionalAvatar';
 import { ReviewModal } from '@/components/ReviewModal';
+import { RecommendedBadge } from '@/components/RecommendedBadge';
+import { isDemoPremiumProfessional } from '@/lib/premium-demo';
 
 interface ProfileCardProps {
   professional: Professional;
@@ -128,6 +130,9 @@ export function ProfileCard({
         <div className="mb-6 text-center md:text-left">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-2 mb-3">
             <h1 className="text-4xl font-black text-bp-primary tracking-tight leading-tight">{professional.name}</h1>
+            {isDemoPremiumProfessional(professional.id) && (
+              <RecommendedBadge className="text-xs px-3 py-1" />
+            )}
             <div className="flex items-center gap-1 bg-yellow-400/10 text-yellow-700 px-3 py-1 rounded-full text-sm font-bold shrink-0">
               <Star size={16} className="fill-yellow-400" />
               {professional.reviewCount === 0 ? (
