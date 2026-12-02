@@ -32,7 +32,7 @@ export default function PlanosPage() {
             </div>
             <div className="mt-6 flex flex-col">
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-lg font-semibold text-gray-400 line-through decoration-red-400/70 decoration-2">R$ 15,90</span>
+                <span className="text-lg font-semibold text-gray-400 line-through decoration-red-400/70 decoration-2">R$ 19,90</span>
                 <span className="text-xs font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-md border border-green-200">100% OFF</span>
               </div>
               <div className="flex items-baseline text-[#103569]">
@@ -45,7 +45,7 @@ export default function PlanosPage() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
               </span>
-              Após o período, apenas R$ 15,90/mês
+              Após o período, apenas R$ 19,90/mês
             </div>
             <p className="mt-5 text-gray-600 leading-relaxed text-sm">
               A melhor forma de começar. Teste a plataforma sem risco e comece a receber orçamentos hoje mesmo.
