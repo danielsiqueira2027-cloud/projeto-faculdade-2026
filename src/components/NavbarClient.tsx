@@ -424,16 +424,18 @@ export default function NavbarClient({ user }: NavbarClientProps) {
                             </div>
                             Dashboard Pro
                           </Link>
-                          <Link
-                            href="/chats"
-                            className="hidden md:flex items-center gap-3 px-5 py-3 text-sm font-bold text-[#103569] hover:bg-[#103569]/5 transition-colors no-underline min-h-[44px]"
-                            onClick={() => setMenuOpen(false)}
-                          >
-                            <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center text-[#103569]">
-                              <MessageSquare size={16} />
-                            </div>
-                            Mensagens
-                          </Link>
+                          {!user.hasClient && (
+                            <Link
+                              href="/chats"
+                              className="hidden md:flex items-center gap-3 px-5 py-3 text-sm font-bold text-[#103569] hover:bg-[#103569]/5 transition-colors no-underline min-h-[44px]"
+                              onClick={() => setMenuOpen(false)}
+                            >
+                              <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center text-[#103569]">
+                                <MessageSquare size={16} />
+                              </div>
+                              Mensagens
+                            </Link>
+                          )}
 
                           <Link
                             href="/dashboard/profissional/perfil"

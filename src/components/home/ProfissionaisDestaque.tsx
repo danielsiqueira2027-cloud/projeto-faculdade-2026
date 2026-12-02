@@ -2,6 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import { getTopProfessionals } from '@/app/actions/professionals';
 import { getCurrentUser } from '@/lib/auth';
+import { isDemoPremiumProfessional, sortDemoPremiumFirst } from '@/lib/premium-demo';
+import { RecommendedBadge } from '@/components/RecommendedBadge';
 
 /* ── Subcomponente: StarRating ───────────────────────────── */
 
@@ -42,6 +44,7 @@ interface DestaqueProfessional {
 
 function ProfissionalCard({ pro, isSelf = false }: { pro: DestaqueProfessional; isSelf?: boolean }) {
   const cityText = pro.location.split(' - ')[0];
+  const isPremiumDemo = isDemoPremiumProfessional(pro.id);
 
   return (
     <Link
@@ -51,7 +54,7 @@ function ProfissionalCard({ pro, isSelf = false }: { pro: DestaqueProfessional; 
       aria-label={`Ver perfil de ${pro.name}, ${pro.role}`}
     >
       <div
-        className="h-full w-full flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:border-[#103569]"
+        className="relative h-full w-full flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:border-[#103569]"
         style={{
           background: '#fff',
           borderRadius: 14,
@@ -62,6 +65,9 @@ function ProfissionalCard({ pro, isSelf = false }: { pro: DestaqueProfessional; 
           gap: 12,
         }}
       >
+        {isPremiumDemo && (
+          <RecommendedBadge className="absolute -top-3 right-4" />
+        )}
         {/* Topo: avatar + info principal */}
         <div className="flex items-center min-w-0" style={{ gap: 14 }}>
           {/* Avatar com inicial */}
@@ -155,10 +161,11 @@ function ProfissionalCard({ pro, isSelf = false }: { pro: DestaqueProfessional; 
 /* ── Componente principal ────────────────────────────────── */
 
 export async function ProfissionaisDestaque() {
-  const [destaques, currentUser] = await Promise.all([
-    getTopProfessionals(4),
+  const [rawDestaques, currentUser] = await Promise.all([
+    getTopProfessionals(20),
     getCurrentUser(),
   ]);
+  const destaques = sortDemoPremiumFirst(rawDestaques).slice(0, 4);
 
   return (
     <section className="w-full" style={{ padding: '70px 20px', backgroundColor: '#ebebeb' }}>

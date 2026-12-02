@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation';
 
 import { Professional } from '@/types/professional';
 import { ProfessionalAvatar } from '@/components/ProfessionalAvatar';
+import { isDemoPremiumProfessional } from '@/lib/premium-demo';
+import { RecommendedBadge } from '@/components/RecommendedBadge';
 
 interface SearchResultCardProps {
   professional: Professional;
@@ -12,16 +14,20 @@ interface SearchResultCardProps {
 
 export function SearchResultCard({ professional, isSelf = false }: SearchResultCardProps) {
   const router = useRouter();
+  const isPremiumDemo = isDemoPremiumProfessional(professional.id);
 
   return (
     <article
-      className="src-card"
+      className="src-card relative"
       onClick={() => router.push(`/perfil-profissional?id=${professional.id}`)}
       role="button"
       tabIndex={0}
       onKeyDown={e => e.key === 'Enter' && router.push(`/perfil-profissional?id=${professional.id}`)}
       aria-label={`Ver perfil de ${professional.name}`}
     >
+      {isPremiumDemo && (
+        <RecommendedBadge className="absolute top-2.5 left-2.5 z-10" />
+      )}
       {/* Avatar */}
       <div className="src-card__avatar relative overflow-hidden" aria-hidden="true">
         <ProfessionalAvatar 
