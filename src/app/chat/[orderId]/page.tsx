@@ -655,11 +655,11 @@ export default function ChatRoomPage({ params }: { params: Promise<{ orderId: st
       )}
 
       {/* Top Header Card */}
-      <div className="bg-[#103569] text-white shadow-xl shrink-0">
-        <div className="max-w-250 mx-auto p-4 md:py-5 md:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-[#103569] text-white shadow-md border-b border-white/10 shrink-0">
+        <div className="max-w-250 mx-auto px-4 py-2.5 md:py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
           
           {/* Back & Interlocutor Info */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 min-w-0 md:shrink-0">
             <button 
               onClick={() => {
                 if (details.myRole === 'professional') {
@@ -668,150 +668,159 @@ export default function ChatRoomPage({ params }: { params: Promise<{ orderId: st
                   router.push('/chats');
                 }
               }}
-              className="text-white hover:text-[#f7941d] transition-colors bg-transparent border-none cursor-pointer p-1.5 rounded-xl hover:bg-white/10 shrink-0"
+              className="text-white hover:text-[#f7941d] transition-colors bg-transparent border-none cursor-pointer p-1.5 rounded-lg hover:bg-white/10 shrink-0"
               title="Voltar"
             >
-              <ArrowLeft size={22} />
+              <ArrowLeft size={18} />
             </button>
 
-            <div className="w-12 h-12 rounded-full bg-[#f7941d] text-white font-black text-md flex items-center justify-center shadow-lg border border-white/20 shrink-0 uppercase">
+            <div className="w-9 h-9 rounded-full bg-[#f7941d] text-white font-black text-sm flex items-center justify-center shadow-sm border border-white/20 shrink-0 uppercase">
               {details.interlocutor.name.charAt(0).toUpperCase()}
             </div>
 
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-black text-md leading-tight">{details.interlocutor.name}</h3>
-                <span className="text-[9px] font-black uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-md leading-none text-white/90">
-                  {details.interlocutor.role}
-                </span>
-              </div>
-              <p className="text-xs text-white/70 font-semibold leading-normal mt-0.5">
-                Pedido: <span className="font-bold text-[#fddfa2]">{details.serviceType}</span> (#{details.orderId.substring(0, 8)})
+            <div className="min-w-0">
+              <h3 className="font-bold text-sm leading-tight truncate md:whitespace-normal md:overflow-visible md:text-clip">
+                {details.interlocutor.name}
+              </h3>
+              <p className="text-[11px] text-white/70 font-medium leading-tight truncate md:whitespace-normal md:overflow-visible md:text-clip mt-0.5">
+                <span className="text-white/90 font-semibold">{details.interlocutor.role}</span>
+                {' · '}
+                <span className="text-[#fddfa2] font-semibold">{details.serviceType}</span>
+                {' · '}
+                <span className="text-white/50">#{details.orderId.substring(0, 8)}</span>
               </p>
             </div>
           </div>
 
           {/* Quick Order Info Tags */}
-          <div className="flex flex-col items-start sm:items-end gap-1.5 w-full sm:w-auto border-t sm:border-t-0 border-white/10 pt-3 sm:pt-0">
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full sm:w-auto">
-            {details.status === 'EM_ANDAMENTO' ? (
-              <span className="flex items-center gap-1 text-[10px] font-black text-blue-200 bg-blue-900/40 px-3 py-1.5 rounded-xl border border-blue-700/50 uppercase tracking-widest shrink-0">
-                <TrendingUp size={10} /> Em Andamento
-              </span>
-            ) : (
-              <span className="flex items-center gap-1 text-[10px] font-black text-green-200 bg-green-900/40 px-3 py-1.5 rounded-xl border border-green-700/50 uppercase tracking-widest shrink-0">
-                <CheckCircle size={10} /> Concluído
-              </span>
-            )}
+          <div className="flex flex-col items-start md:items-end gap-1 w-full md:w-auto md:min-w-0 border-t md:border-t-0 border-white/10 pt-2 md:pt-0">
+            <div className="flex flex-wrap md:justify-end items-center gap-1.5 w-full md:w-auto">
+              {details.status === 'EM_ANDAMENTO' ? (
+                <span className="flex items-center gap-1 text-[10px] font-bold text-blue-200 bg-blue-900/40 px-2 py-1 rounded-lg border border-blue-700/50 uppercase tracking-wider shrink-0">
+                  <TrendingUp size={10} /> Em Andamento
+                </span>
+              ) : (
+                <span className="flex items-center gap-1 text-[10px] font-bold text-green-200 bg-green-900/40 px-2 py-1 rounded-lg border border-green-700/50 uppercase tracking-wider shrink-0">
+                  <CheckCircle size={10} /> Concluído
+                </span>
+              )}
 
-            {/* Controle manual de notificações */}
-            {notificationPermission !== 'granted' ? (
-              <button
-                type="button"
-                onClick={handleRequestNotification}
-                className="flex items-center gap-1.5 text-[10px] font-bold text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl border border-white/10 transition-colors cursor-pointer shrink-0"
-                title={
-                  notificationPermission === 'denied'
-                    ? 'Notificações bloqueadas no navegador. Clique para instruções.'
-                    : notificationPermission === 'unsupported'
-                    ? 'Navegador sem suporte a notificações.'
-                    : 'Ativar notificações de mensagens'
+              {/* Controle manual de notificações */}
+              {notificationPermission !== 'granted' ? (
+                <button
+                  type="button"
+                  onClick={handleRequestNotification}
+                  className="flex items-center gap-1 text-[10px] font-semibold text-white bg-white/10 hover:bg-white/20 px-2 py-1 rounded-lg border border-white/10 transition-colors cursor-pointer shrink-0"
+                  title={
+                    notificationPermission === 'denied'
+                      ? 'Notificações bloqueadas no navegador. Clique para instruções.'
+                      : notificationPermission === 'unsupported'
+                      ? 'Navegador sem suporte a notificações.'
+                      : 'Ativar notificações de mensagens'
+                  }
+                >
+                  <Bell size={10} className={notificationPermission === 'denied' ? 'text-red-300' : 'text-[#f7941d]'} />
+                  <span>Ativar notificações</span>
+                </button>
+              ) : (
+                <span
+                  className="flex items-center gap-1 text-[10px] font-semibold text-emerald-300 bg-emerald-950/40 px-2 py-1 rounded-lg border border-emerald-500/30 shrink-0"
+                  title="Notificações ativadas"
+                >
+                  <Bell size={10} className="text-emerald-400" />
+                  <span>Ativas</span>
+                </span>
+              )}
+
+              {/* Agendamento badge — se existir appointment confirmado */}
+              {existingAppointment && (
+                <button
+                  onClick={() => isProfessional && setAppointmentModalOpen(true)}
+                  className={`flex items-center gap-1 text-[10px] font-bold text-[#fddfa2] bg-[#f7941d]/20 px-2 py-1 rounded-lg border border-[#f7941d]/30 tracking-wide shrink-0 ${isProfessional ? 'cursor-pointer hover:bg-[#f7941d]/30 transition-colors' : 'cursor-default'}`}
+                  title={isProfessional ? 'Reagendar' : 'Horário agendado'}
+                >
+                  <Calendar size={10} />
+                  {new Date(existingAppointment.scheduledAt).toLocaleString('pt-BR', {
+                    timeZone: 'America/Sao_Paulo',
+                    day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+                  })}
+                </button>
+              )}
+
+              <span className="flex items-center gap-1 text-[10px] font-bold text-[#fddfa2] bg-white/5 px-2 py-1 rounded-lg border border-white/10 tracking-wide shrink-0">
+                <CircleDollarSign size={10} /> {details.agreedPrice}
+              </span>
+
+              {/* Contato do interlocutor (estilo Airbnb + WhatsApp) */}
+              {!details.interlocutor.contactReleased ? (
+                <span 
+                  className="flex items-center gap-1 text-[10px] font-semibold text-white/75 bg-white/5 px-2 py-1 rounded-lg border border-white/10 tracking-wide shrink-0"
+                  title="Contato liberado quando o serviço estiver em andamento"
+                >
+                  <Lock size={10} className="text-white/60" />
+                  <span>Contato em andamento</span>
+                </span>
+              ) : (() => {
+                const rawDigits = details.interlocutor.phone ? details.interlocutor.phone.replace(/\D/g, '') : '';
+                const isValidPhone = rawDigits.length === 10 || rawDigits.length === 11;
+
+                if (!isValidPhone) {
+                  return (
+                    <span
+                      className="text-[10px] font-semibold text-white/60 bg-white/5 px-2 py-1 rounded-lg border border-white/10 shrink-0"
+                      title="🔒 Seu número é compartilhado com o outro participante durante o serviço em andamento."
+                    >
+                      Telefone não informado
+                    </span>
+                  );
                 }
-              >
-                <Bell size={11} className={notificationPermission === 'denied' ? 'text-red-300' : 'text-[#f7941d]'} />
-                <span>Ativar notificações</span>
-              </button>
-            ) : (
-              <span
-                className="flex items-center gap-1 text-[10px] font-bold text-emerald-300 bg-emerald-950/40 px-2.5 py-1.5 rounded-xl border border-emerald-500/30 shrink-0"
-                title="Notificações ativadas"
-              >
-                <Bell size={11} className="text-emerald-400" />
-                <span className="hidden sm:inline">Notificações ativas</span>
-              </span>
-            )}
 
-            {/* Agendamento badge — se existir appointment confirmado */}
-            {existingAppointment && (
-              <button
-                onClick={() => isProfessional && setAppointmentModalOpen(true)}
-                className={`flex items-center gap-1 text-[10px] font-black text-[#fddfa2] bg-[#f7941d]/20 px-3 py-1.5 rounded-xl border border-[#f7941d]/30 tracking-wide shrink-0 ${isProfessional ? 'cursor-pointer hover:bg-[#f7941d]/30 transition-colors border-none' : 'cursor-default'}`}
-                title={isProfessional ? 'Reagendar' : 'Horário agendado'}
-              >
-                <Calendar size={11} />
-                {new Date(existingAppointment.scheduledAt).toLocaleString('pt-BR', {
-                  timeZone: 'America/Sao_Paulo',
-                  day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
-                })}
-              </button>
-            )}
+                const formattedPhone = rawDigits.length === 11
+                  ? `(${rawDigits.slice(0, 2)}) ${rawDigits.slice(2, 7)}-${rawDigits.slice(7)}`
+                  : `(${rawDigits.slice(0, 2)}) ${rawDigits.slice(2, 6)}-${rawDigits.slice(6)}`;
 
-            <span className="flex items-center gap-1 text-[10px] font-black text-[#fddfa2] bg-white/5 px-3 py-1.5 rounded-xl border border-white/10 tracking-wide shrink-0">
-              <CircleDollarSign size={11} /> {details.agreedPrice}
-            </span>
+                if (details.interlocutor.hasWhatsapp && rawDigits.length === 11) {
+                  return (
+                    <div
+                      className="flex items-center gap-1.5 shrink-0"
+                      title="🔒 Seu número é compartilhado com o outro participante durante o serviço em andamento."
+                    >
+                      <span className="text-[10px] font-bold text-[#fddfa2] bg-white/5 px-2 py-1 rounded-lg border border-white/10 tracking-wide">
+                        {formattedPhone}
+                      </span>
+                      <a
+                        href={`https://wa.me/55${rawDigits}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1 text-[10px] font-bold text-white bg-[#25D366] hover:bg-[#20ba59] px-2.5 py-1 rounded-lg border border-[#25D366]/40 no-underline transition-colors shrink-0 uppercase tracking-wider shadow-sm"
+                        title="Conversar no WhatsApp — Seu número é compartilhado com o outro participante durante o serviço em andamento."
+                      >
+                        <MessageCircle size={10} className="fill-white/20" /> WhatsApp
+                      </a>
+                    </div>
+                  );
+                }
 
-            {/* Contato do interlocutor (estilo Airbnb + WhatsApp) */}
-            {!details.interlocutor.contactReleased ? (
-              <span 
-                className="flex items-center gap-1.5 text-[10px] font-bold text-white/70 bg-white/5 px-3 py-1.5 rounded-xl border border-white/10 tracking-wide shrink-0 ml-auto sm:ml-0"
-                title="Contato liberado quando o serviço estiver em andamento"
-              >
-                <Lock size={10} className="text-white/60" />
-                <span className="hidden sm:inline">Contato liberado quando o serviço estiver em andamento</span>
-                <span className="sm:hidden">Contato liberado em andamento</span>
-              </span>
-            ) : (() => {
-              const rawDigits = details.interlocutor.phone ? details.interlocutor.phone.replace(/\D/g, '') : '';
-              const isValidPhone = rawDigits.length === 10 || rawDigits.length === 11;
-
-              if (!isValidPhone) {
                 return (
-                  <span className="text-[10px] font-bold text-white/60 bg-white/5 px-3 py-1.5 rounded-xl border border-white/10 shrink-0 ml-auto sm:ml-0">
-                    Telefone não informado
-                  </span>
-                );
-              }
-
-              const formattedPhone = rawDigits.length === 11
-                ? `(${rawDigits.slice(0, 2)}) ${rawDigits.slice(2, 7)}-${rawDigits.slice(7)}`
-                : `(${rawDigits.slice(0, 2)}) ${rawDigits.slice(2, 6)}-${rawDigits.slice(6)}`;
-
-              if (details.interlocutor.hasWhatsapp && rawDigits.length === 11) {
-                return (
-                  <div className="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
-                    <span className="text-[10px] font-black text-[#fddfa2] bg-white/5 px-2.5 py-1.5 rounded-xl border border-white/10 tracking-wide">
+                  <div
+                    className="flex items-center gap-1.5 shrink-0"
+                    title="🔒 Seu número é compartilhado com o outro participante durante o serviço em andamento."
+                  >
+                    <span className="text-[10px] font-bold text-[#fddfa2] bg-white/5 px-2 py-1 rounded-lg border border-white/10 tracking-wide">
                       {formattedPhone}
                     </span>
                     <a
-                      href={`https://wa.me/55${rawDigits}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-[10px] font-black text-white bg-[#25D366] hover:bg-[#20ba59] px-3 py-1.5 rounded-xl border border-[#25D366]/40 no-underline transition-colors shrink-0 uppercase tracking-wider shadow-sm"
-                      title="Conversar no WhatsApp"
+                      href={`tel:+55${rawDigits}`}
+                      className="flex items-center gap-1 text-[10px] font-bold text-white hover:text-[#f7941d] bg-white/5 hover:bg-white/15 px-2.5 py-1 rounded-lg border border-white/10 no-underline transition-colors shrink-0 uppercase tracking-wider"
+                      title="Ligar — Seu número é compartilhado com o outro participante durante o serviço em andamento."
                     >
-                      <MessageCircle size={11} className="fill-white/20" /> WhatsApp
+                      <Phone size={10} /> Ligar
                     </a>
                   </div>
                 );
-              }
-
-              return (
-                <div className="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
-                  <span className="text-[10px] font-black text-[#fddfa2] bg-white/5 px-2.5 py-1.5 rounded-xl border border-white/10 tracking-wide">
-                    {formattedPhone}
-                  </span>
-                  <a
-                    href={`tel:+55${rawDigits}`}
-                    className="flex items-center gap-1 text-[10px] font-black text-white hover:text-[#f7941d] bg-white/5 hover:bg-white/15 px-3 py-1.5 rounded-xl border border-white/10 no-underline transition-colors shrink-0 uppercase tracking-wider"
-                    title="Ligar"
-                  >
-                    <Phone size={10} /> Ligar
-                  </a>
-                </div>
-              );
-            })()}
+              })()}
             </div>
-            <p className="text-[9px] text-white/50 font-medium">
+            <p className="text-[10px] text-white/50 font-medium leading-tight md:hidden">
               🔒 Seu número é compartilhado com o outro participante durante o serviço em andamento.
             </p>
           </div>
@@ -819,90 +828,92 @@ export default function ChatRoomPage({ params }: { params: Promise<{ orderId: st
       </div>
 
       {/* Message Body Container */}
-      <div className="flex-1 overflow-y-auto max-w-250 w-full mx-auto p-4 md:p-6 space-y-4">
-        {messages.length === 0 ? (
-          <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-8 max-w-md mx-auto text-center border border-slate-100 shadow-sm space-y-4 my-auto">
-            <div className="w-16 h-16 bg-[#103569]/5 rounded-full flex items-center justify-center text-[#103569] mx-auto border border-[#103569]/10">
-              <MessageSquare size={28} />
+      <div className="flex-1 overflow-y-auto w-full px-4 py-4 md:py-6">
+        <div className="max-w-200 w-full mx-auto min-h-full flex flex-col space-y-4">
+          {messages.length === 0 ? (
+            <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-8 max-w-md mx-auto text-center border border-slate-100 shadow-sm space-y-4 my-auto">
+              <div className="w-16 h-16 bg-[#103569]/5 rounded-full flex items-center justify-center text-[#103569] mx-auto border border-[#103569]/10">
+                <MessageSquare size={28} />
+              </div>
+              <div className="space-y-2">
+                <h4 className="font-black text-[#103569] text-md">Inicie a conversa!</h4>
+                <p className="text-xs text-slate-500 font-semibold leading-relaxed">
+                  Este é o canal seguro de comunicação do ClickServiço. Combine datas, detalhes, valores e envie imagens locais com facilidade.
+                </p>
+              </div>
             </div>
-            <div className="space-y-2">
-              <h4 className="font-black text-[#103569] text-md">Inicie a conversa!</h4>
-              <p className="text-xs text-slate-500 font-semibold leading-relaxed">
-                Este é o canal seguro de comunicação do ClickServiço. Combine datas, detalhes, valores e envie imagens locais com facilidade.
-              </p>
-            </div>
-          </div>
-        ) : (
-          messages.map((msg) => {
-            // ── Mensagem de sistema ──────────────────────────────────────
-            if (msg.type === 'sistema') {
-              return (
-                <div key={msg.id} className="flex items-center justify-center gap-3 my-2 animate-in fade-in duration-300">
-                  <div className="h-px bg-slate-100 flex-1" />
-                  <div className="flex items-center gap-2 bg-[#103569]/5 text-[#103569] text-xs font-black px-4 py-2 rounded-full border border-[#103569]/10 whitespace-nowrap">
-                    <Calendar size={12} className="text-[#f7941d]" />
-                    {msg.content}
+          ) : (
+            messages.map((msg) => {
+              // ── Mensagem de sistema ──────────────────────────────────────
+              if (msg.type === 'sistema') {
+                return (
+                  <div key={msg.id} className="flex items-center justify-center gap-3 my-2 w-full animate-in fade-in duration-300">
+                    <div className="h-px bg-slate-100 flex-1 max-w-16 sm:max-w-24" />
+                    <div className="flex items-center justify-center gap-2 bg-[#103569]/5 text-[#103569] text-xs font-black px-4 py-2 rounded-2xl sm:rounded-full border border-[#103569]/10 text-center max-w-full">
+                      <Calendar size={12} className="text-[#f7941d] shrink-0" />
+                      <span>{msg.content}</span>
+                    </div>
+                    <div className="h-px bg-slate-100 flex-1 max-w-16 sm:max-w-24" />
                   </div>
-                  <div className="h-px bg-slate-100 flex-1" />
+                );
+              }
+
+              // ── Mensagem normal ──────────────────────────────────────────
+              return (
+                <div 
+                  key={msg.id}
+                  className={`flex flex-col max-w-[75%] sm:max-w-[60%] ${msg.isMe ? 'self-end items-end' : 'self-start items-start'} space-y-1 animate-in fade-in duration-300`}
+                >
+                  {!msg.isMe && (
+                    <span className="text-[10px] font-black text-slate-400 ml-2">
+                      {msg.senderName.split(' ')[0]}
+                    </span>
+                  )}
+                  <div 
+                    className={`p-3.5 md:p-4 rounded-3xl shadow-sm border ${
+                      msg.isMe 
+                        ? 'bg-[#103569] text-white border-[#103569]/5 rounded-tr-none' 
+                        : 'bg-white text-slate-800 border-slate-100 rounded-tl-none'
+                    }`}
+                  >
+                    {msg.type === 'imagem' ? (
+                      <div className="relative group cursor-zoom-in">
+                        <Image 
+                          src={msg.content} 
+                          alt="Imagem enviada no chat" 
+                          width={400}
+                          height={300}
+                          unoptimized
+                          onClick={() => setLightboxImage(msg.content)}
+                          className="rounded-2xl max-w-full max-h-75 w-auto h-auto object-cover transition-opacity duration-200 hover:opacity-90 shadow-inner"
+                        />
+                      </div>
+                    ) : (
+                      <p className="text-sm font-semibold leading-relaxed whitespace-pre-wrap select-text">
+                        {msg.content}
+                      </p>
+                    )}
+                  </div>
+                  <span className={`text-[9px] font-bold text-slate-400 ${msg.isMe ? 'mr-2' : 'ml-2'} flex items-center gap-1`}>
+                    {formatMsgTime(msg.createdAt)}
+                    {msg.isMe && (
+                      <>
+                        {msg.status === 'sending' ? (
+                          <span className="w-2 h-2 rounded-full bg-slate-300 animate-pulse inline-block" title="Enviando..." />
+                        ) : (
+                          // "sent" (confirmado servidor) = Check simples.
+                          // Não mostramos CheckCheck sem confirmação real de leitura.
+                          <span title="Enviada"><Check size={12} className="text-slate-400 inline" /></span>
+                        )}
+                      </>
+                    )}
+                  </span>
                 </div>
               );
-            }
-
-            // ── Mensagem normal ──────────────────────────────────────────
-            return (
-              <div 
-                key={msg.id}
-                className={`flex flex-col max-w-[75%] sm:max-w-[60%] ${msg.isMe ? 'self-end items-end' : 'self-start items-start'} space-y-1 animate-in fade-in duration-300`}
-              >
-                {!msg.isMe && (
-                  <span className="text-[10px] font-black text-slate-400 ml-2">
-                    {msg.senderName.split(' ')[0]}
-                  </span>
-                )}
-                <div 
-                  className={`p-3.5 md:p-4 rounded-3xl shadow-sm border ${
-                    msg.isMe 
-                      ? 'bg-[#103569] text-white border-[#103569]/5 rounded-tr-none' 
-                      : 'bg-white text-slate-800 border-slate-100 rounded-tl-none'
-                  }`}
-                >
-                  {msg.type === 'imagem' ? (
-                    <div className="relative group cursor-zoom-in">
-                      <Image 
-                        src={msg.content} 
-                        alt="Imagem enviada no chat" 
-                        width={400}
-                        height={300}
-                        unoptimized
-                        onClick={() => setLightboxImage(msg.content)}
-                        className="rounded-2xl max-w-full max-h-75 w-auto h-auto object-cover transition-opacity duration-200 hover:opacity-90 shadow-inner"
-                      />
-                    </div>
-                  ) : (
-                    <p className="text-sm font-semibold leading-relaxed whitespace-pre-wrap select-text">
-                      {msg.content}
-                    </p>
-                  )}
-                </div>
-                <span className={`text-[9px] font-bold text-slate-400 ${msg.isMe ? 'mr-2' : 'ml-2'} flex items-center gap-1`}>
-                  {formatMsgTime(msg.createdAt)}
-                  {msg.isMe && (
-                    <>
-                      {msg.status === 'sending' ? (
-                        <span className="w-2 h-2 rounded-full bg-slate-300 animate-pulse inline-block" title="Enviando..." />
-                      ) : (
-                        // "sent" (confirmado servidor) = Check simples.
-                        // Não mostramos CheckCheck sem confirmação real de leitura.
-                        <span title="Enviada"><Check size={12} className="text-slate-400 inline" /></span>
-                      )}
-                    </>
-                  )}
-                </span>
-              </div>
-            );
-          })
-        )}
-        <div ref={messagesEndRef} />
+            })
+          )}
+          <div ref={messagesEndRef} />
+        </div>
       </div>
 
       {/* Floating Action footer input bar */}
